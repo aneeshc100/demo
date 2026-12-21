@@ -7,7 +7,7 @@ test("quick-add shows the new Task in the Task List with Medium Priority", async
   await box.fill("Water the plants");
   await box.press("Enter");
 
-  const taskList = page.getByRole("list", { name: "Task List" });
+  const taskList = page.getByRole("region", { name: "Task List" });
   const task = taskList.getByRole("listitem").filter({ hasText: "Water the plants" });
   await expect(task).toBeVisible();
   await expect(task).toContainText("Medium");
