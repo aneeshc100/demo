@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "prototype-look", "runtimeExecutable": "npm", "runtimeArgs": ["run", "prototype:look"], "port": 3000 }
+  ]
+}

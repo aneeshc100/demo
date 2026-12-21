@@ -1,15 +1,11 @@
 import { Suspense } from "react";
-import { QuickAdd } from "@/components/quick-add";
-import { TaskListView } from "@/components/task-list-view";
+import { LookPrototype } from "./_prototype-look/look-prototype";
 
-export default function Home() {
+// PROTOTYPE: the look-and-feel variants wrap the real page; no ?variant= renders it unchanged.
+export default function Home({ searchParams }: PageProps<"/">) {
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 py-10">
-      <h1 className="text-2xl font-semibold tracking-tight">Task List</h1>
-      <QuickAdd />
-      <Suspense fallback={<p className="text-sm text-muted-foreground">Loading Tasks…</p>}>
-        <TaskListView />
-      </Suspense>
-    </main>
+    <Suspense fallback={<p className="p-10 text-sm text-muted-foreground">Loading Tasks…</p>}>
+      <LookPrototype searchParams={searchParams} />
+    </Suspense>
   );
 }
